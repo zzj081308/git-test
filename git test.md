@@ -127,8 +127,49 @@ git clone git_test git_test_clone
 
 ## 跨库获取修改
 
-在克隆库增加文件2
+在克隆库获取原库修改，直接获取新增的截图吧
 
-![](pic/Snipaste_2026-11-27_17-02-15.png)
+在原库提交修改
 
-从克隆的库里获取修改
+```bash
+cd git_test
+git add .
+git commit -m "原库修改"
+```
+
+![](pic/Snipaste_2026-11-27_17-08-10.png)
+
+去到克隆库，显然没有新增的图片
+
+![](pic/Snipaste_2026-11-27_17-09-54.png)
+
+![](pic/Snipaste_2026-11-27_17-09-40.png)
+
+现在从原库获取
+
+由于克隆库是原库克隆过来的，所以它知道它的“来时路”，直接pull拉取就行
+
+```bash
+cd ~/Desktop/git_test_clone/
+git pull
+```
+
+![](pic\Snipaste_2026-11-27_17-13-43.png)
+
+成功拉取修改
+
+## 共享版本库
+
+其实就是像github这样的
+
+克隆一个不带工作区的版本库，可以加上--bare参数
+
+```bash
+git clone --bare git_test git_test_bare
+```
+
+![](pic/Snipaste_2026-11-27_19-49-35.png)
+
+创建完成
+
+![](pic/Snipaste_2026-11-28_01-40-16.png)
