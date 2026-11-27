@@ -12,7 +12,7 @@
 
 里面有“Open Git Bash here”
 
-![](C:\Users\27891\Desktop\git test\pic\Snipaste_2026-11-27_16-06-10.png)
+![](pic/Snipaste_2026-11-27_16-06-10.png)
 
 打开就相当于是一个linux控制台
 
@@ -154,13 +154,11 @@ cd ~/Desktop/git_test_clone/
 git pull
 ```
 
-![](pic\Snipaste_2026-11-27_17-13-43.png)
+![](pic/Snipaste_2026-11-27_17-13-43.png)
 
 成功拉取修改
 
 ## 共享版本库
-
-其实就是像github这样的
 
 克隆一个不带工作区的版本库，可以加上--bare参数
 
@@ -173,3 +171,136 @@ git clone --bare git_test git_test_bare
 创建完成
 
 ![](pic/Snipaste_2026-11-28_01-40-16.png)
+
+再在原版本库提交一次，然后push到共享库
+
+```bash
+cd git_test
+git add .
+git commit -m "push前推送"
+git push ~/Desktop/git_test_bare master
+```
+
+![](pic/Snipaste_2026-11-28_02-17-51.png)
+
+推送成功，但共享库是看不见的
+
+下面再到共享库拉取到克隆库
+
+```bash
+cd ~/Desktop/git_test_clone
+git pull ~/Desktop/git_test_bare master
+```
+
+![](pic/Snipaste_2026-11-28_02-29-17.png)
+
+也成功了
+
+## Github
+
+现在把git_test推到git hub
+
+先在git hub建一个仓库
+
+打开git hub点击头像，进入仓库
+
+![](pic/Snipaste_2026-11-28_02-34-06.png)
+
+### 新建git hub仓库
+
+新建一个仓库
+
+![](pic/Snipaste_2026-11-28_02-34-16.png)
+
+设置仓库名，描述之类的，然后创建
+
+![](pic/Snipaste_2026-11-28_02-34-54.png)
+
+建完后就可以连接了，我们选用ssh连接
+
+### 创建ssh key
+
+先创建一个ssh key，打开设置
+
+![](pic/Snipaste_2026-11-28_02-38-43.png)
+
+创建ssh key
+
+![](pic/Snipaste_2026-11-28_02-39-39.png)
+
+输入名称和key
+
+没有key，获取一个，打开控制台运行，其中邮箱是你的github绑定邮箱
+
+```bash
+ssh-keygen -t rsa -C "your_email@youremail.com"
+```
+
+![](pic/Snipaste_2026-11-28_02-51-22.png)
+
+然后你的用户目录下.ssh里会有个`·id_rsa.pub`
+
+![](pic/Snipaste_2026-11-28_02-44-44.png)
+
+里面就是生成的key
+
+![](pic/Snipaste_2026-11-28_02-47-24.png)
+
+全部粘贴就行
+
+![](pic/Snipaste_2026-11-28_02-48-39.png)
+
+点击添加
+
+![](pic/Snipaste_2026-11-28_02-52-53.png)
+
+就添加成功了
+
+测试连接
+
+```bash
+ssh -T git@github.com
+```
+
+![](pic/Snipaste_2026-11-28_02-54-22.png)
+
+成功了
+
+现在回到git bash
+
+设置一下用户名和邮箱
+
+```bash
+git config --global user.name "your name"
+git config --global user.email "your_email@youremail.com"
+```
+
+### 关联仓库
+
+然后关联仓库
+
+```bash
+cd ~/Desktop/git_test
+git remote add origin git@github.com:你的用户名/仓库名.git
+git remote -v
+```
+
+![](pic/Snipaste_2026-11-28_03-08-18.png)
+
+git hub的分支名字是Main，这是默认的，所以修改本地分支名
+
+```bash
+git branch -M main
+```
+
+### 推送
+
+然后推送
+
+```bash
+git push -u origin main
+```
+
+-u表示把两个仓库绑定，以后直接git push就行
+
+![](pic/Snipaste_2026-11-28_03-11-24.png)
