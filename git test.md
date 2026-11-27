@@ -70,6 +70,8 @@ git commit -m "第一次提交"
 
 ![](pic/Snipaste_2026-11-27_16-32-21.png)
 
+### 检查状态
+
 来检查一下状态
 
 ```bash
@@ -87,3 +89,46 @@ git diff test1.txt
 ```
 
 ![](pic/Snipaste_2026-11-27_16-38-19.png)
+
+把此次修改提交，但删除文件3
+
+```bash
+git add .
+git rm 'test3.txt'
+git commit -m "一些修改"
+```
+
+![](pic/Snipaste_2026-11-27_16-44-24.png)
+
+### 查看日志
+
+`git log`可以查看项目日志
+
+![](pic/Snipaste_2026-11-27_16-46-09.png)
+
+这里甚至还有我以前绑定的头歌仓库信息，竟然有我的学号和邮箱
+
+## 克隆版本库
+
+其实就是复制文件夹啦
+
+这里把test文件夹及内容克隆一份，先回到上级目录
+
+```bash
+cd ..
+git clone git_test git_test_clone
+```
+
+![](pic/Snipaste_2026-11-27_16-58-18.png)
+
+克隆成功
+
+![](pic/Snipaste_2026-11-27_16-58-45.png)
+
+## 跨库获取修改
+
+在克隆库增加文件2
+
+![](pic/Snipaste_2026-11-27_17-02-15.png)
+
+从克隆的库里获取修改
